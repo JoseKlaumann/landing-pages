@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horta no Apê — curso online de horta em apartamento</title>
+<meta name="description" content="Aprenda a cultivar temperos e verduras na varanda ou na janela do seu apartamento. Curso online em vídeo, acesso por 1 ano.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mata: #17402E;      /* verde-escuro de folha */
+    --broto: #A9D15B;     /* broto novo */
+    --tomate: #D8401F;    /* tomate-cereja maduro */
+    --vaso: #8A5A3B;      /* vaso de barro */
+    --hortela: #EEF4E4;   /* fundo claro esverdeado */
+    --tinta: #1B2A22;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Instrument Sans", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--tinta);
+    background: var(--hortela);
+  }
+  h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.05; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--tomate); outline-offset: 3px; }
+  .wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Topo */
+  .top { padding: 1.25rem 0; }
+  .top .wrap { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 1.35rem; color: var(--mata); text-decoration: none; }
+  .logo span { display: inline-block; width: .6em; height: .6em; border-radius: 50% 0; background: var(--broto); margin-right: .35em; transform: rotate(-20deg); }
+
+  .btn {
+    display: inline-block; padding: 1rem 1.6rem; border-radius: 999px;
+    background: var(--tomate); color: #fff; font-weight: 600; text-decoration: none;
+    box-shadow: 0 4px 0 #8f2410; transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 2px 0 #8f2410; }
+  .btn-small { padding: .6rem 1.1rem; box-shadow: none; }
+  .btn-small:hover { transform: none; box-shadow: none; background: #b8331a; }
+
+  /* Hero */
+  .hero { padding: 2rem 0 0; overflow: hidden; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: end; }
+  .hero h1 { font-size: clamp(2.6rem, 6.5vw, 5.2rem); font-weight: 800; color: var(--mata); letter-spacing: -.02em; }
+  .hero p { max-width: 34ch; margin: 1.25rem 0 2rem; font-size: 1.2rem; }
+  .hero .note { font-size: .95rem; margin-top: 1rem; color: #3f5a4a; }
+  .planter { width: 100%; height: auto; display: block; }
+
+  /* animação única: as mudas crescem ao carregar */
+  .sprout { transform-origin: bottom center; transform-box: fill-box; animation: grow 1.4s cubic-bezier(.2,.8,.2,1) both; }
+  .sprout:nth-of-type(2) { animation-delay: .15s; }
+  .sprout:nth-of-type(3) { animation-delay: .3s; }
+  .sprout:nth-of-type(4) { animation-delay: .45s; }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  @media (prefers-reduced-motion: reduce) { .sprout { animation: none; } html { scroll-behavior: auto; } }
+
+  .soil { background: var(--vaso); height: 14px; }
+
+  /* O que você vai colher */
+  section { padding: 5rem 0; }
+  h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--mata); max-width: 20ch; margin-bottom: 1rem; }
+  .lead { max-width: 60ch; margin-bottom: 2.5rem; }
+
+  .harvest { list-style: none; padding: 0; display: grid; gap: .75rem; }
+  .harvest li {
+    display: grid; grid-template-columns: 9rem 1fr auto; gap: 1rem; align-items: center;
+    padding: 1rem 0; border-bottom: 2px dashed #b9cfa5;
+  }
+  .harvest strong { font-family: "Bricolage Grotesque"; font-size: 1.35rem; color: var(--mata); }
+  .harvest .days {
+    font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 1.6rem; color: var(--tomate); text-align: right; white-space: nowrap;
+  }
+  .harvest .days small { font-family: "Instrument Sans"; font-weight: 400; font-size: .85rem; color: var(--tinta); }
+
+  /* Módulos (sequência real do curso) */
+  .modules { background: var(--mata); color: #e9f1df; }
+  .modules h2 { color: #fff; }
+  .steps { list-style: none; padding: 0; counter-reset: passo; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 2.5rem 2rem; }
+  .steps li { counter-increment: passo; }
+  .steps li::before {
+    content: counter(passo); display: grid; place-items: center;
+    width: 2.6rem; height: 2.6rem; border-radius: 50%; margin-bottom: .9rem;
+    background: var(--broto); color: var(--mata); font-family: "Bricolage Grotesque"; font-weight: 800; font-size: 1.2rem;
+  }
+  .steps h3 { font-size: 1.3rem; color: #fff; margin-bottom: .4rem; }
+
+  /* Para quem é */
+  .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .fit ul { padding-left: 1.2rem; }
+  .fit li { margin-bottom: .6rem; }
+  .fit li::marker { color: var(--broto); }
+  .fit .no li::marker { color: var(--tomate); }
+  .fit h3 { font-size: 1.4rem; margin-bottom: 1rem; color: var(--mata); }
+
+  /* Oferta */
+  .offer { background: #fff; border-top: 14px solid var(--vaso); }
+  .offer .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .price { font-family: "Bricolage Grotesque"; color: var(--mata); }
+  .price .big { font-size: clamp(3.5rem, 8vw, 6rem); font-weight: 800; line-height: 1; }
+  .price .split { font-size: 1.25rem; margin-top: .5rem; }
+  .included { padding-left: 1.2rem; margin: 1.5rem 0 2rem; }
+  .included li { margin-bottom: .5rem; }
+  .guarantee { margin-top: 1.25rem; font-size: .95rem; max-width: 42ch; }
+
+  /* Dúvidas */
+  details { border-bottom: 2px dashed #b9cfa5; padding: 1.1rem 0; max-width: 760px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-family: "Bricolage Grotesque"; font-size: 1.5rem; line-height: 1; color: var(--tomate); }
+  details[open] summary::after { content: "–"; }
+  details p { margin-top: .75rem; max-width: 65ch; }
+
+  footer { background: var(--tinta); color: #c9d6c3; padding: 2.5rem 0; font-size: .9rem; }
+  footer p + p { margin-top: .5rem; }
+
+  @media (max-width: 760px) {
+    .hero .wrap, .offer .wrap, .fit { grid-template-columns: 1fr; }
+    .hero .wrap { gap: 0; }
+    .harvest li { grid-template-columns: 1fr auto; }
+    .harvest li p { grid-column: 1 / -1; grid-row: 2; }
+    section { padding: 3.5rem 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><span aria-hidden="true"></span>Horta no Apê</a>
+    <a class="btn btn-small" href="#oferta">Quero minha vaga</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="wrap">
+      <div>
+        <h1 id="titulo">Tempero fresco colhido na sua janela.</h1>
+        <p>Um curso em vídeo para quem mora em apartamento e quer plantar manjericão, alface e tomate-cereja num espaço de 1 metro.</p>
+        <a class="btn" href="#oferta">Começar a plantar</a>
+        <p class="note">Acesso por 1 ano e garantia de 7 dias.</p>
+      </div>
+      <svg class="planter" viewBox="0 0 420 340" role="img" aria-label="Floreira de varanda com quatro mudas crescendo">
+        <g fill="#17402E">
+          <path class="sprout" d="M70 230 C 66 180, 40 160, 30 120 C 60 135, 72 170, 78 230 Z"/>
+          <path class="sprout" d="M150 230 C 150 160, 120 120, 128 70 C 160 110, 165 170, 160 230 Z M152 150 C 175 120, 205 118, 220 100 C 210 140, 180 150, 157 170 Z" fill="#2F6B3F"/>
+          <path class="sprout" d="M250 230 C 248 170, 262 140, 290 110 C 292 150, 275 190, 262 230 Z M255 175 C 232 150, 214 150, 200 135 C 215 170, 238 178, 254 190 Z" fill="#4E8A3A"/>
+          <g class="sprout">
+            <path d="M345 230 C 342 170, 350 120, 340 60 C 362 110, 360 170, 356 230 Z" fill="#2F6B3F"/>
+            <circle cx="372" cy="120" r="13" fill="#D8401F"/>
+            <circle cx="330" cy="150" r="11" fill="#D8401F"/>
+            <circle cx="365" cy="168" r="10" fill="#E8683F"/>
+          </g>
+        </g>
+        <path d="M10 228 H410 L392 330 H28 Z" fill="#8A5A3B"/>
+        <path d="M10 228 H410 V246 H10 Z" fill="#6E4529"/>
+        <text x="210" y="298" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="26" fill="#F3E2D0">1 metro de varanda</text>
+      </svg>
+    </div>
+  </section>
+  <div class="soil" aria-hidden="true"></div>
+
+  <section aria-labelledby="colher">
+    <div class="wrap">
+      <h2 id="colher">O que dá para colher em vaso</h2>
+      <p class="lead">Começamos pelas plantas mais rápidas, para você ver resultado logo no primeiro mês, e avançamos para as que pedem mais cuidado.</p>
+      <ul class="harvest">
+        <li><strong>Rabanete</strong><p>Cresce em vaso raso e é a primeira colheita do curso.</p><span class="days">~30 <small>dias</small></span></li>
+        <li><strong>Rúcula</strong><p>Aguenta meia-sombra e rebrota depois do corte.</p><span class="days">~40 <small>dias</small></span></li>
+        <li><strong>Alface</strong><p>Colha as folhas de fora e a planta continua produzindo.</p><span class="days">~50 <small>dias</small></span></li>
+        <li><strong>Manjericão</strong><p>Precisa de sol direto; a poda certa deixa a planta cheia.</p><span class="days">~60 <small>dias</small></span></li>
+        <li><strong>Tomate-cereja</strong><p>O projeto final: tutor, adubação e muita luz.</p><span class="days">~90 <small>dias</small></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="modules" aria-labelledby="modulos">
+    <div class="wrap">
+      <h2 id="modulos">Como o curso está organizado</h2>
+      <p class="lead">Cinco módulos curtos, na ordem em que você vai fazer as coisas na prática.</p>
+      <ol class="steps">
+        <li><h3>Ler a luz da sua casa</h3><p>Descubra quantas horas de sol cada janela recebe e o que dá para plantar em cada uma.</p></li>
+        <li><h3>Vaso, terra e drenagem</h3><p>Monte a floreira com materiais de loja de bairro, sem gastar com kit pronto.</p></li>
+        <li><h3>Semear e transplantar</h3><p>Sementeira em copinho, desbaste e a hora certa de mudar a muda de lugar.</p></li>
+        <li><h3>Regar e adubar</h3><p>Uma rotina de 10 minutos por dia, com adubo feito de resto de cozinha.</p></li>
+        <li><h3>Pragas e colheita</h3><p>Como tratar pulgão e cochonilha sem veneno, e como colher para a planta durar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="pra-quem">
+    <div class="wrap">
+      <h2 id="pra-quem">Para quem é</h2>
+      <div class="fit">
+        <div>
+          <h3>Serve para você se</h3>
+          <ul>
+            <li>mora em apartamento ou casa sem quintal;</li>
+            <li>tem uma janela ou varanda com pelo menos 3 horas de sol;</li>
+            <li>nunca plantou nada, ou já tentou e a planta morreu.</li>
+          </ul>
+        </div>
+        <div class="no">
+          <h3>Não é para você se</h3>
+          <ul>
+            <li>quer montar uma horta comercial para vender;</li>
+            <li>procura técnicas de hidroponia ou estufa.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer" id="oferta" aria-labelledby="valor">
+    <div class="wrap">
+      <div class="price">
+        <h2 id="valor">Sua vaga</h2>
+        <div class="big">R$ 97</div>
+        <p class="split">ou 12x de R$ 9,74 no cartão</p>
+      </div>
+      <div>
+        <ul class="included">
+          <li>5 módulos em vídeo, assistidos no celular</li>
+          <li>Calendário de plantio para o Brasil inteiro</li>
+          <li>Lista de compras com preços de referência</li>
+          <li>Acesso por 1 ano, com atualizações</li>
+        </ul>
+        <a class="btn" href="#oferta">Garantir minha vaga</a>
+        <p class="guarantee">Se em 7 dias você achar que o curso não é para você, devolvemos 100% do valor. É só pedir pelo e-mail de suporte.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="duvidas">
+    <div class="wrap">
+      <h2 id="duvidas">Dúvidas comuns</h2>
+      <details>
+        <summary>Minha varanda quase não pega sol. Funciona?</summary>
+        <p>Com 3 a 4 horas de sol direto dá para plantar folhas como alface, rúcula e cebolinha. O primeiro módulo ensina a medir a luz antes de comprar qualquer coisa.</p>
+      </details>
+      <details>
+        <summary>Quanto vou gastar para montar a horta?</summary>
+        <p>A lista de compras do curso fica em torno de R$ 120 para uma floreira de 1 metro, com terra, sementes e substrato.</p>
+      </details>
+      <details>
+        <summary>Por quanto tempo posso assistir às aulas?</summary>
+        <p>O acesso vale por 1 ano a partir da compra, e você pode rever as aulas quantas vezes quiser.</p>
+      </details>
+      <details>
+        <summary>Como recebo o acesso?</summary>
+        <p>Logo após a confirmação do pagamento, o login chega no seu e-mail. No boleto, a confirmação leva até 2 dias úteis.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Página de demonstração.</strong> “Horta no Apê” é uma marca fictícia criada para portfólio; preços e botões não levam a uma compra real.</p>
+    <p>Desenvolvida por José Augusto Klaumann com HTML e CSS puros, sem frameworks.</p>
+  </div>
+</footer>
+
+</body>
+</html>

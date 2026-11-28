@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urdume Atacado — moda feminina para revenda</title>
+<meta name="description" content="Moda feminina no atacado para lojistas, feirantes e revendedoras. Conheça a coleção e fale com a gente pelo cartão digital.">
+<meta name="theme-color" content="#2E2F33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --carvao: #2E2F33;
+    --grafite: #3A3B40;
+    --giz: #F4F4F2;
+    --prata: #A2A3A8;
+    --linha: rgba(244,244,242,.22);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    font-family: "Jost", system-ui, sans-serif; font-weight: 300;
+    font-size: 1.0625rem; line-height: 1.65;
+    background: var(--carvao); color: var(--giz);
+    display: flex; justify-content: center;
+  }
+  :focus-visible { outline: 2px solid var(--giz); outline-offset: 4px; }
+
+  .page { width: min(520px, 100%); padding: 3rem 1.5rem 2rem; text-align: center; }
+
+  .mark { width: 76px; height: 76px; margin: 0 auto 1.25rem; }
+  .brand { font-family: "Italiana", serif; font-weight: 400; font-size: clamp(2.6rem, 11vw, 3.6rem); letter-spacing: .14em; line-height: 1; padding-left: .14em; }
+  .tagline { color: var(--prata); letter-spacing: .08em; margin-top: .6rem; }
+
+  .welcome { margin: 2.5rem 0 0; font-size: 1.15rem; }
+  .welcome strong { font-weight: 500; }
+
+  figure { margin: 2.5rem 0; }
+  .rack { width: 100%; height: auto; display: block; background: var(--grafite); border: 1px solid var(--linha); }
+  figcaption { font-size: .85rem; color: var(--prata); margin-top: .6rem; }
+
+  .resellers { text-align: left; border-top: 1px solid var(--linha); padding-top: 2rem; }
+  .resellers h2 { font-family: "Italiana", serif; font-weight: 400; font-size: 1.9rem; margin-bottom: .75rem; text-align: center; }
+  .facts { list-style: none; padding: 0; margin-top: 1.5rem; }
+  .facts li { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--linha); }
+  .facts span:first-child { color: var(--prata); }
+  .facts span:last-child { text-align: right; font-weight: 400; }
+
+  .cta {
+    display: block; margin: 2.5rem 0 1rem; padding: 1.15rem 1.5rem;
+    background: var(--giz); color: var(--carvao); text-decoration: none;
+    font-weight: 500; font-size: 1.1rem; letter-spacing: .04em;
+    border: 1px solid var(--giz); transition: background .2s, color .2s;
+  }
+  .cta:hover { background: transparent; color: var(--giz); }
+  .cta-note { font-size: .9rem; color: var(--prata); }
+
+  footer { margin-top: 3.5rem; font-size: .8rem; color: var(--prata); }
+  footer p + p { margin-top: .35rem; }
+
+  @media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <svg class="mark" viewBox="0 0 76 76" role="img" aria-label="Monograma da Urdume">
+      <circle cx="38" cy="38" r="36" fill="none" stroke="#F4F4F2" stroke-width="1"/>
+      <g stroke="#F4F4F2" stroke-width="1" fill="none">
+        <path d="M24 20 V42 A14 14 0 0 0 52 42 V20"/>
+        <path d="M31 20 V42 A7 7 0 0 0 45 42 V20"/>
+      </g>
+    </svg>
+    <h1 class="brand">URDUME</h1>
+    <p class="tagline">moda feminina no atacado</p>
+  </header>
+
+  <main>
+    <p class="welcome">Seja bem-vinda. Somos uma confecção de Blumenau que produz <strong>peças em malha e linho</strong> para lojas, feiras e revendedoras de todo o Sul.</p>
+
+    <figure>
+      <svg class="rack" viewBox="0 0 480 300" role="img" aria-label="Ilustração de uma arara com cinco peças da coleção">
+        <g fill="none" stroke="#F4F4F2" stroke-width="1.4" stroke-linejoin="round">
+          <path d="M40 60 H440 M40 60 V280 M440 60 V280 M28 280 H52 M428 280 H452"/>
+          <!-- vestido -->
+          <path d="M92 60 q0 -10 8 -10 q8 0 8 8 M100 72 l-14 10 l4 22 l-12 140 h64 l-12 -140 l4 -22 l-14 -10 q-10 8 -20 0 z" transform="translate(-2,0)"/>
+          <!-- blusa -->
+          <path d="M170 60 q0 -10 8 -10 q8 0 8 8 M178 72 l-30 14 l8 30 l10 -4 v66 h44 v-66 l10 4 l8 -30 l-30 -14 q-10 10 -28 0 z" transform="translate(-6,0)"/>
+          <!-- macacão -->
+          <path d="M250 60 q0 -10 8 -10 q8 0 8 8 M248 72 l-6 6 v70 l-6 116 h24 l6 -100 l6 100 h24 l-6 -116 v-70 l-6 -6 q-18 10 -36 0 z" transform="translate(-6,0)"/>
+          <!-- camisa de linho -->
+          <path d="M330 60 q0 -10 8 -10 q8 0 8 8 M326 72 l-34 16 l10 54 l12 -4 v80 h56 v-80 l12 4 l10 -54 l-34 -16 l-10 14 z M338 86 v100"/>
+          <!-- saia -->
+          <path d="M400 60 q0 -10 8 -10 q8 0 8 8 M392 72 h36 v12 h-36 z M392 84 l-14 120 h64 l-14 -120"/>
+        </g>
+      </svg>
+      <figcaption>Coleção Inverno 2027. Imagem ilustrativa, substituível pelas fotos da coleção.</figcaption>
+    </figure>
+
+    <section class="resellers" aria-labelledby="revenda">
+      <h2 id="revenda">Para quem revende</h2>
+      <p>Você compra direto da fábrica, sem intermediário, e recebe as novidades antes de chegarem às lojas. Montamos o pedido com você pelo cartão digital, peça por peça.</p>
+      <ul class="facts">
+        <li><span>Pedido mínimo</span><span>12 peças, grades sortidas</span></li>
+        <li><span>Envio</span><span>Todo o Brasil, por transportadora</span></li>
+        <li><span>Atendimento</span><span>Segunda a sexta, 8h às 18h</span></li>
+      </ul>
+    </section>
+
+    <a class="cta" href="#cartao-digital">Abrir cartão digital</a>
+    <p class="cta-note">No cartão você vê os produtos, fala com o atendimento e compartilha o catálogo.</p>
+  </main>
+
+  <footer>
+    <p><strong>Página de demonstração.</strong> “Urdume” é uma marca fictícia criada para portfólio.</p>
+    <p>Desenvolvida por José Augusto Klaumann com HTML e CSS puros.</p>
+  </footer>
+</div>
+</body>
+</html>

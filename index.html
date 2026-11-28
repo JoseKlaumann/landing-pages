@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing pages — José Augusto Klaumann</title>
+<meta name="description" content="Amostras de landing pages feitas em HTML, CSS e JavaScript puros: página de vendas, página de captura e página de apresentação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --tinta: #1C1F26; --cinza: #5B6170; --fundo: #FFFFFF; --linha: #E3E5EA; --azul: #2340C4; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: "Schibsted Grotesk", system-ui, sans-serif; color: var(--tinta); background: var(--fundo); line-height: 1.6; font-size: 1.0625rem; }
+  :focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; }
+  .wrap { width: min(1040px, 100% - 2.5rem); margin-inline: auto; }
+
+  header { padding: 4.5rem 0 3rem; }
+  h1 { font-weight: 800; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.02; letter-spacing: -.02em; max-width: 16ch; }
+  header p { color: var(--cinza); font-size: 1.2rem; max-width: 54ch; margin-top: 1.25rem; }
+
+  .work { list-style: none; padding: 0; }
+  .work li { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2.5rem; align-items: center; padding: 3rem 0; border-top: 1px solid var(--linha); }
+  .shot { display: block; position: relative; aspect-ratio: 16 / 10; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; background: #f3f4f6; }
+  .shot iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
+  .work h2 { font-size: 1.7rem; line-height: 1.15; margin-bottom: .5rem; }
+  .goal { color: var(--cinza); margin-bottom: 1rem; }
+  .work ul { padding-left: 1.1rem; margin-bottom: 1.25rem; }
+  .work ul li { display: list-item; padding: 0; border: 0; margin-bottom: .3rem; }
+  .open { font-weight: 600; color: var(--azul); }
+
+  .contact { border-top: 1px solid var(--linha); padding: 3.5rem 0 4rem; }
+  .contact h2 { font-size: 1.7rem; margin-bottom: .5rem; }
+  .contact p { color: var(--cinza); max-width: 60ch; }
+  .contact a { color: var(--azul); font-weight: 600; }
+
+  @media (max-width: 780px) {
+    .work li { grid-template-columns: 1fr; gap: 1.5rem; }
+    header { padding-top: 3rem; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Landing pages leves, rápidas e feitas para converter.</h1>
+  <p>Três amostras com marcas fictícias, cada uma resolvendo um objetivo diferente. Todas em HTML, CSS e JavaScript puros: carregam rápido no celular e não dependem de construtor de páginas.</p>
+</header>
+
+<main class="wrap">
+  <ul class="work">
+    <li>
+      <a class="shot" href="horta-no-ape/" aria-label="Abrir página de vendas Horta no Apê"><iframe src="horta-no-ape/index.html" title="Prévia da página de vendas Horta no Apê" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a>
+      <div>
+        <h2>Horta no Apê</h2>
+        <p class="goal">Página de vendas de curso online, para tráfego pago.</p>
+        <ul>
+          <li>Promessa clara no topo e botão de compra sempre por perto</li>
+          <li>Conteúdo do curso, para quem é e para quem não é</li>
+          <li>Oferta com parcelamento, garantia e perguntas frequentes</li>
+        </ul>
+        <a class="open" href="horta-no-ape/">Ver página</a>
+      </div>
+    </li>
+    <li>
+      <a class="shot" href="marmitas-da-semana/" aria-label="Abrir página de captura Marmitas da Semana"><iframe src="marmitas-da-semana/index.html" title="Prévia da página de captura Marmitas da Semana" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a>
+      <div>
+        <h2>Marmitas da Semana</h2>
+        <p class="goal">Página de captura de e-mail com e-book gratuito.</p>
+        <ul>
+          <li>Formulário logo na primeira tela, com validação e mensagens de erro claras</li>
+          <li>Confirmação de envio sem recarregar a página</li>
+          <li>Pronta para integrar com RD Station, Mailchimp ou ActiveCampaign</li>
+        </ul>
+        <a class="open" href="marmitas-da-semana/">Ver página</a>
+      </div>
+    </li>
+    <li>
+      <a class="shot" href="urdume-atacado/" aria-label="Abrir página de apresentação Urdume Atacado"><iframe src="urdume-atacado/index.html" title="Prévia da página de apresentação Urdume Atacado" loading="lazy" tabindex="-1" aria-hidden="true"></iframe></a>
+      <div>
+        <h2>Urdume Atacado</h2>
+        <p class="goal">Página de apresentação de marca, com link único para o cartão digital.</p>
+        <ul>
+          <li>Visual minimalista em cinza-grafite e branco, sem anúncios nem marcas de terceiros</li>
+          <li>Texto para revendedores, condições de compra e botão de destaque</li>
+          <li>Pensada para abrir pelo link da bio do Instagram</li>
+        </ul>
+        <a class="open" href="urdume-atacado/">Ver página</a>
+      </div>
+    </li>
+  </ul>
+</main>
+
+<section class="contact wrap" aria-labelledby="contato">
+  <h2 id="contato">Precisa de uma página assim?</h2>
+  <p>Sou José Augusto Klaumann, desenvolvedor com mais de 4 anos de experiência e afiliado com tráfego pago. Faço landing pages, páginas de vendas e integrações. Veja também meu trabalho de back-end em <a href="https://github.com/JoseKlaumann/gestao-contratos-api">gestao-contratos-api</a>.</p>
+</section>
+<script>
+  // Mostra cada página ao vivo, reduzida para caber na miniatura.
+  const fit = shot => { shot.querySelector('iframe').style.transform = `scale(${shot.clientWidth / 1280})`; };
+  const observer = new ResizeObserver(entries => entries.forEach(e => fit(e.target)));
+  document.querySelectorAll('.shot').forEach(shot => observer.observe(shot));
+</script>
+</body>
+</html>
